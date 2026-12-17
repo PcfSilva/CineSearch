@@ -1,0 +1,21 @@
+header {
+  width: 100%;
+  background-color: #000000;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 28px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.favorites {
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+}
