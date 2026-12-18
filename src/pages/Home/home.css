@@ -1,0 +1,40 @@
+.container {
+  width: 100%;
+}
+
+.movie-list {
+  width: 600px;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 14px;
+}
+
+.movie-list article {
+  margin-top: 18px;
+}
+
+.movie-list h4 {
+  margin-bottom: 8px;
+}
+
+.movie-list img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.movie-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2e2ee1;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  height: 30px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
