@@ -6,6 +6,7 @@ import "./home.css"
 
 function Home() {
   const [movies, setMovies] = useState([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function loadMovies() {
@@ -21,7 +22,17 @@ function Home() {
     }
 
     loadMovies()
+    setLoading(false)
   }, [])
+
+  if (loading) {
+    return (
+      <div className="loading">
+        <h2>Carregando página...</h2>
+      </div>
+    )
+  }
+
   return (
     <div className="container">
       <div className="movie-list">
