@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router"
+import { Link, useParams } from "react-router"
 import api from "../../services/api.jsx"
 
 import "./details.css"
@@ -41,6 +41,10 @@ function Movie() {
       <strong className="sinopse">Sinópse</strong>
       {movie.overview === "" ? <p>Ainda não há uma sinopse</p> : <p>{movie.overview}</p>}
       <strong className="vote-average"> <span>{movie.vote_average}</span> / 10</strong>
+      <div className="area-button">
+        <button>Salvar</button>
+        <button><Link>Trailer</Link></button>
+      </div>
     </div>
   )
 }
