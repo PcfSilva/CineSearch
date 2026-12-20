@@ -1,0 +1,19 @@
+.movie-details {
+  max-width: 800px;
+  margin-block: 14px;
+  padding-inline: 14px;
+}
+
+.movie-details h4 {
+  margin-bottom: 12px;
+}
+
+.movie-details img {
+  border-radius: 6px;
+}
+
+.movie-details .sinopse,
+.movie-details .vote-average {
+  display: block;
+  margin-top: 6px;
+}

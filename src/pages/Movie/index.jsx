@@ -1,6 +1,47 @@
+import { useEffect, useState } from "react"
+import { useParams } from "react-router"
+import api from "../../services/api.jsx"
+
+import "./details.css"
+
 function Movie() {
+  const [movie, setMovie] = useState()
+  const [loading, setLoading] = useState(true)
+  const { id } = useParams()
+
+  useEffect(() => {
+    async function loadingMovie() {
+      await api.get(`movie/${id}`, {
+        params: {
+          api_key: "486cf28af09bfe05eae35b3756702a16",
+          language: "pt-BR",
+        }
+      }).then((response) => {
+        setMovie(response.data)
+        setLoading(false)
+      }).catch((err) => {
+        console.log("Conteúdo não encontrado!")
+      })
+    }
+    loadingMovie()
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="movie-details">
+        <h2>Carregando detalhes...</h2>
+      </div>
+    )
+  }
+
   return (
-    <h1>Bem vindo a página DETALHE DE FILMES</h1>
+    <div className="movie-details">
+      <h4>{movie.title}</h4>
+      <img src={`https://image.tmdb.org/t/p/original/${movie.backdrop_path}.jpg`} alt="" />
+      <strong className="sinopse">Sinópse</strong>
+      {movie.overview === "" ? <p>Ainda não há uma sinopse</p> : <p>{movie.overview}</p>}
+      <strong className="vote-average"> <span>{movie.vote_average}</span> / 10</strong>
+    </div>
   )
 }
 
