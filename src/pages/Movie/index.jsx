@@ -21,11 +21,26 @@ function Movie() {
         setMovie(response.data)
         setLoading(false)
       }).catch((err) => {
+        console.log(err)
         navigate("*", { replace: true })
+        return
       })
     }
     loadingMovie()
   }, [])
+
+  function saveMovie() {
+    const myList = localStorage.getItem("@cineSearch")
+    let savedMovies = JSON.parse(myList) || []
+    const hasMovie = savedMovies.some((savedMovie) => savedMovie.id === movie.id)
+    if (hasMovie) {
+      alert("Este filme já está salvo na lista!")
+      return
+    }
+    savedMovies.push(movie)
+    localStorage.setItem("@cineSearch", JSON.stringify(savedMovies))
+    alert("Filme salvo com sucesso!")
+  }
 
   if (loading) {
     return (
@@ -44,7 +59,7 @@ function Movie() {
 
       <strong className="vote-average"> <span>{movie.vote_average}</span> / 10</strong>
       <div className="area-button">
-        <button>Salvar</button>
+        <button onClick={saveMovie}>Salvar</button>
         <button>
           <Link target="blank" rel="external" to={`https://youtube.com/results?search_query=${movie.title} trailer`}>Trailer</Link>
         </button>
