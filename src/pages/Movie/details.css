@@ -29,9 +29,17 @@
   padding: 6px 20px;
   cursor: pointer;
   border: none;
+  transition: all 0.5s;
+  border-radius: 4px;
+  font-weight: bold;
 }
 
 .area-button a {
   text-decoration: none;
   color: inherit;
+}
+
+.area-button button:hover {
+  background-color: #a52a2a;
+  color: #fff;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link, useParams } from "react-router"
+import { Link, useParams, useNavigate } from "react-router"
 import api from "../../services/api.jsx"
 
 import "./details.css"
@@ -8,6 +8,7 @@ function Movie() {
   const [movie, setMovie] = useState()
   const [loading, setLoading] = useState(true)
   const { id } = useParams()
+  const navigate = useNavigate()
 
   useEffect(() => {
     async function loadingMovie() {
@@ -20,7 +21,7 @@ function Movie() {
         setMovie(response.data)
         setLoading(false)
       }).catch((err) => {
-        console.log("Conteúdo não encontrado!")
+        navigate("*", { replace: true })
       })
     }
     loadingMovie()
@@ -40,10 +41,13 @@ function Movie() {
       <img src={`https://image.tmdb.org/t/p/original/${movie.backdrop_path}.jpg`} alt="" />
       <strong className="sinopse">Sinópse</strong>
       {movie.overview === "" ? <p>Ainda não há uma sinopse</p> : <p>{movie.overview}</p>}
+
       <strong className="vote-average"> <span>{movie.vote_average}</span> / 10</strong>
       <div className="area-button">
         <button>Salvar</button>
-        <button><Link>Trailer</Link></button>
+        <button>
+          <Link target="blank" rel="external" to={`https://youtube.com/results?search_query=${movie.title} trailer`}>Trailer</Link>
+        </button>
       </div>
     </div>
   )
