@@ -31,7 +31,15 @@ function Movie() {
 
   function saveMovie() {
     const myList = localStorage.getItem("@cineSearch")
-    let savedMovies = JSON.parse(myList) || []
+    let savedMovies = []
+
+    try {
+      const parsedMovies = JSON.parse(myList || "[]")
+      savedMovies = Array.isArray(parsedMovies) ? parsedMovies : []
+    } catch (error) {
+      console.error("Não foi possível ler a lista de filmes salvos:", error)
+    }
+
     const hasMovie = savedMovies.some((savedMovie) => savedMovie.id === movie.id)
     if (hasMovie) {
       alert("Este filme já está salvo na lista!")
