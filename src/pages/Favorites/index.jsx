@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
+import { toast } from 'react-toastify';
 import "./favorites.css"
 
 function Favorites() {
@@ -12,6 +13,7 @@ function Favorites() {
 
   function movieDelete(id) {
     const myMovie = movies.filter((movie) => movie.id !== id)
+    toast.success("Filme apagado com sucesso!")
     setMovies(myMovie)
     localStorage.setItem("@cineSearch", JSON.stringify(myMovie))
   }

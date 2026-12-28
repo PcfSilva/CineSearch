@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useParams, useNavigate } from "react-router"
+import { toast } from 'react-toastify';
 import api from "../../services/api.jsx"
 
 import "./details.css"
@@ -42,12 +43,12 @@ function Movie() {
 
     const hasMovie = savedMovies.some((savedMovie) => savedMovie.id === movie.id)
     if (hasMovie) {
-      alert("Este filme já está salvo na lista!")
+      toast.warn("Este filme já está salvo na lista!")
       return
     }
     savedMovies.push(movie)
     localStorage.setItem("@cineSearch", JSON.stringify(savedMovies))
-    alert("Filme salvo com sucesso!")
+    toast.success("Filme salvo com sucesso!")
   }
 
   if (loading) {
