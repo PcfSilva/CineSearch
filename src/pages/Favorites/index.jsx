@@ -4,10 +4,17 @@ import "./favorites.css"
 
 function Favorites() {
   const [movies, setMovies] = useState([])
+
   useEffect(() => {
     const myList = localStorage.getItem("@cineSearch")
     setMovies(JSON.parse(myList) || [])
   }, [])
+
+  function movieDelete(id) {
+    const myMovie = movies.filter((movie) => movie.id !== id)
+    setMovies(myMovie)
+    localStorage.setItem("@cineSearch", JSON.stringify(myMovie))
+  }
 
   return (
     <div className="my-list">
@@ -18,7 +25,7 @@ function Favorites() {
             <span>{movie.title}</span>
             <div>
               <Link to={`/details/${movie.id}`}>Detalhes</Link>
-              <button>Excluir</button>
+              <button onClick={() => movieDelete(movie.id)}>Excluir</button>
             </div>
           </li>
         )}
